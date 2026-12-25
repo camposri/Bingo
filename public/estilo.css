@@ -1,3 +1,5 @@
+@font-face{font-family:"Lilita One";src:url(lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 :root{color-scheme:light dark;--rubro:#b3122a;--rubro2:#8a0b1f;--sol:#ffc928;--preto:#2a0a10;
 --bg:light-dark(#fff,#21080d);--ink:light-dark(#2a0a10,#ffeef0);--casa:light-dark(#f6e4e6,#3c141c);--fraco:light-dark(#7a4a52,#d3a3ab)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

@@ -15,6 +15,11 @@ Algumas vozes do navegador (as "online") precisam de internet.
 
 O jogo em andamento fica salvo no próprio aparelho, sem banco de dados.
 
+## Uso local no iPhone
+
+Abra o site no Safari, toque em Compartilhar → Adicionar à Tela de Início e abra o app uma vez com internet.
+Depois ele funciona em modo avião. Fontes: Lilita One e Nunito (licença SIL OFL).
+
 ## Deploy na VPS
 
 Para uma VPS com a infra compartilhada (`infra_nginx`, `infra_certbot` e rede `infra_net`).
