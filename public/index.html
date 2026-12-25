@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bingo eletrônico</title>
+<meta name="claude:search" content="Bingo eletrônico em português que sorteia e canta as pedras em voz alta, para usar com uma caixa de som Bluetooth. Tem sorteio manual ou automático, bingo de 75 ou 90 pedras, painel das pedras cantadas e conferência de cartela. Visual vermelho de salão de bingo com uma grande bola numerada. Também chamado de cantador de bingo, globo de bingo ou bingo caller.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b3122a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Bingo eletrônico</h1>
+  <nav>
+    <button id="abre-som">Som e Bluetooth</button>
+    <button id="abre-novo">Novo jogo</button>
+  </nav>
+</header>
+<main>
+  <section class="canto" aria-label="Pedra da vez">
+    <div class="bola" id="bola"><div><span id="letra"></span><strong id="numero"></strong></div></div>
+    <p id="legenda"></p>
+    <ol id="ultimas" aria-label="Pedras anteriores, da mais recente para a mais antiga"></ol>
+    <button id="sortear" class="forte">Cantar próxima pedra</button>
+    <div class="par">
+      <button id="auto" aria-pressed="false">Automático</button>
+      <button id="repetir">Repetir</button>
+    </div>
+    <label class="faixa" for="intervalo"><span>Pausa entre pedras</span><output id="intervalo-valor"></output>
+      <input id="intervalo" type="range" min="1" max="20" step="1"></label>
+    <button id="abre-conferir" class="bingo">Gritaram bingo! Conferir</button>
+  </section>
+  <section class="painel" aria-labelledby="titulo-painel">
+    <div class="topo">
+      <h2 id="titulo-painel">Pedras cantadas</h2><p id="contagem"></p>
+      <button id="desfazer">Anular última</button>
+    </div>
+    <div id="quadro"></div>
+    <label class="chave" for="globo"><input id="globo" type="checkbox"><span><b>Tenho um globo de verdade</b>Você sorteia no globo, toca no número aqui e o app só canta.</span></label>
+  </section>
+</main>
+
+<dialog id="som" aria-labelledby="t-som">
+  <h2 id="t-som">Som e Bluetooth</h2>
+  <ol class="passos">
+    <li>Ligue a caixa de som e deixe em modo de pareamento.</li>
+    <li>Abra os ajustes de Bluetooth do celular ou computador e conecte a caixa.</li>
+    <li>Volte aqui e teste. O volume final é o do aparelho e o da caixa.</li>
+  </ol>
+  <button id="testar" class="forte">Testar som na caixa</button>
+  <p id="aviso-voz" role="status"></p>
+  <label for="voz">Voz<select id="voz"></select></label>
+  <label class="faixa" for="velocidade"><span>Velocidade da voz</span><output id="velocidade-valor"></output>
+    <input id="velocidade" type="range" min="0.6" max="1.4" step="0.1"></label>
+  <label class="faixa" for="volume"><span>Volume da voz</span><output id="volume-valor"></output>
+    <input id="volume" type="range" min="0.1" max="1" step="0.1"></label>
+  <label class="chave" for="campainha"><input id="campainha" type="checkbox"><span><b>Campainha antes da pedra</b>Chama a atenção e evita que a caixa corte o começo da fala.</span></label>
+  <label class="chave" for="acordada"><input id="acordada" type="checkbox"><span><b>Manter a caixa acordada</b>Envia um som quase inaudível para ela não desligar entre as pedras.</span></label>
+  <label class="chave" for="bordoes"><input id="bordoes" type="checkbox"><span><b>Bordões</b>“Dois patinhos na lagoa!” e outros.</span></label>
+  <p class="nota"><b>Controle Bluetooth:</b> passadores de slides e teclados também funcionam. Avançar canta a próxima pedra; voltar repete a última.</p>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+
+<dialog id="conferir" aria-labelledby="t-conferir">
+  <h2 id="t-conferir">Conferir cartela</h2>
+  <form id="form-conferir">
+    <label for="cartela">Números marcados, separados por espaço ou vírgula
+      <textarea id="cartela" rows="3" inputmode="text" autocomplete="off" placeholder="4 18 33 52 71"></textarea></label>
+    <p id="resultado" role="status"></p>
+    <button class="forte">Conferir</button>
+  </form>
+  <form method="dialog"><button>Voltar ao jogo</button></form>
+</dialog>
+
+<dialog id="novo" aria-labelledby="t-novo">
+  <h2 id="t-novo">Novo jogo</h2>
+  <p id="novo-aviso"></p>
+  <div class="par">
+    <button class="forte" data-total="75">75 pedras</button>
+    <button class="forte" data-total="90">90 pedras</button>
+  </div>
+  <form method="dialog"><button>Cancelar</button></form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
