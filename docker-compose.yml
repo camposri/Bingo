@@ -1,0 +1,16 @@
+# Sobe o bingo na rede da infra compartilhada, sem publicar portas no servidor.
+# Quem recebe as visitas é o Nginx da infra (veja vps/instalar.sh).
+name: bingo-eletronico
+
+networks:
+  infra_net:
+    external: true
+
+services:
+  bingo-eletronico:
+    build: .
+    container_name: bingo-eletronico
+    restart: unless-stopped
+    mem_limit: 64m
+    networks:
+      - infra_net

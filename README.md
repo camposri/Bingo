@@ -13,5 +13,21 @@ o app fala nela. Controles Bluetooth que agem como teclado (passador de slides) 
 **Voz:** usa as vozes em português instaladas no aparelho; nada é enviado pelo app a serviços de voz.
 Algumas vozes do navegador (as "online") precisam de internet.
 
-**Deploy na Vercel:** importe este repositório com *Framework Preset* = `Other`.
-Não há build nem variáveis de ambiente. O jogo em andamento fica salvo no próprio aparelho, sem banco de dados.
+O jogo em andamento fica salvo no próprio aparelho, sem banco de dados.
+
+## Deploy na VPS
+
+Para uma VPS com a infra compartilhada (`infra_nginx`, `infra_certbot` e rede `infra_net`).
+Aponte antes o DNS do domínio para o IP do servidor e rode com o usuário que administra o Docker:
+
+```bash
+git clone https://github.com/camposri/bingo.git /opt/apps/bingo
+cd /opt/apps/bingo
+./vps/instalar.sh bingo.seudominio.com.br
+```
+
+O script sobe o container, cria o vhost e emite o certificado. Os outros sites não são alterados.
+
+- **Atualizar:** `git pull && docker compose up -d --build`
+- **Remover:** `docker compose down`, apague `bingo-eletronico.conf` da pasta de vhosts e rode
+  `docker exec infra_nginx nginx -s reload`
